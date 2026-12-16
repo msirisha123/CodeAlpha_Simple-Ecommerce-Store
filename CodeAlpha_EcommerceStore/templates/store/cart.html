@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Your Cart | ShopLite{% endblock %}
+{% block content %}
+<p class="eyebrow">YOUR BAG</p><h1 class="page-title">Shopping cart</h1>
+{% if items %}<div class="cart-layout"><div class="cart-list">{% for item in items %}
+<div class="cart-item"><div class="mini-product">📦</div><div class="cart-desc"><h3>{{ item.product.name }}</h3><p>₹{{ item.product.price }} each</p></div>
+<form method="post" action="{% url 'cart_update' item.product.id %}" class="quantity-form">{% csrf_token %}<input type="number" name="quantity" min="1" max="{{ item.product.stock }}" value="{{ item.quantity }}"><button class="text-btn">Update</button></form>
+<strong>₹{{ item.total }}</strong><form method="post" action="{% url 'cart_remove' item.product.id %}">{% csrf_token %}<button class="remove-btn">Remove</button></form></div>{% endfor %}</div>
+<aside class="summary"><h2>Order summary</h2><p><span>Subtotal</span><strong>₹{{ total }}</strong></p><p><span>Shipping</span><strong>Free</strong></p><hr><p class="total"><span>Total</span><strong>₹{{ total }}</strong></p><a class="btn full" href="{% url 'checkout' %}">Proceed to checkout</a></aside></div>
+{% else %}<div class="empty-state"><div>🛒</div><h2>Your cart is empty</h2><p>Looks like you haven't added anything yet.</p><a class="btn" href="{% url 'home' %}">Start shopping</a></div>{% endif %}
+{% endblock %}

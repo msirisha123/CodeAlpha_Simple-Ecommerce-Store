@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} | ShopLite{% endblock %}
+{% block content %}
+<div class="detail-layout">
+<div class="detail-image">{% if product.image %}<img src="{{ product.image.url }}" alt="{{ product.name }}">{% else %}<span>📦</span>{% endif %}</div>
+<div class="detail-copy"><p class="eyebrow">SHOPLITE COLLECTION</p><h1>{{ product.name }}</h1><p class="price">₹{{ product.price }}</p><p>{{ product.description }}</p><p class="stock">{% if product.stock %}{{ product.stock }} in stock{% else %}Out of stock{% endif %}</p>
+{% if product.stock %}<form method="post" action="{% url 'cart_add' product.id %}" class="add-form">{% csrf_token %}<label>Quantity <input type="number" name="quantity" value="1" min="1" max="{{ product.stock }}"></label><button class="btn">Add to cart</button></form>{% endif %}
+<a class="back-link" href="{% url 'home' %}">← Continue shopping</a></div></div>
+{% endblock %}

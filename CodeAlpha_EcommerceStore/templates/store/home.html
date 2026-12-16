@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}ShopLite | Home{% endblock %}
+{% block content %}
+<section class="hero"><div><p class="eyebrow">WELCOME TO SHOPLITE</p><h1>Good finds.<br>Better everyday.</h1><p>Discover useful products at friendly prices.</p><a class="btn" href="#products">Explore products</a></div><div class="hero-art">🛍️</div></section>
+<div class="section-heading" id="products"><div><p class="eyebrow">OUR COLLECTION</p><h2>{% if query %}Search results{% else %}Featured products{% endif %}</h2></div><span>{{ products|length }} products</span></div>
+<div class="product-grid">
+{% for product in products %}
+<article class="product-card">
+  <a class="product-image" href="{% url 'product_detail' product.slug %}">{% if product.image %}<img src="{{ product.image.url }}" alt="{{ product.name }}">{% else %}<span>📦</span>{% endif %}</a>
+  <div class="product-info"><p class="category">SHOPLITE PICKS</p><h3><a href="{% url 'product_detail' product.slug %}">{{ product.name }}</a></h3><div class="card-bottom"><strong>₹{{ product.price }}</strong><a class="small-btn" href="{% url 'product_detail' product.slug %}">View</a></div></div>
+</article>
+{% empty %}<p>No products found. Try another search.</p>{% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block title %}Register | ShopLite{% endblock %}
+{% block content %}<div class="auth-card"><p class="eyebrow">JOIN SHOPLITE</p><h1>Create account</h1><form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn full">Create account</button></form><p>Already registered? <a href="{% url 'login' %}">Login</a></p></div>{% endblock %}

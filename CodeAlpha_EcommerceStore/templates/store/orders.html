@@ -1,0 +1,4 @@
+{% extends "base.html" %}
+{% block title %}My Orders | ShopLite{% endblock %}
+{% block content %}<p class="eyebrow">YOUR ACCOUNT</p><h1 class="page-title">My orders</h1>
+{% for order in orders %}<section class="order-card"><div class="order-head"><strong>Order #{{ order.id }}</strong><span>{{ order.created_at|date:"d M Y" }}</span><span class="status">{{ order.get_status_display }}</span><strong>₹{{ order.total }}</strong></div>{% for item in order.items.all %}<p>{{ item.product_name }} × {{ item.quantity }} — ₹{{ item.line_total }}</p>{% endfor %}</section>{% empty %}<div class="empty-state"><h2>No orders yet</h2><a class="btn" href="{% url 'home' %}">Browse products</a></div>{% endfor %}{% endblock %}
